@@ -4,7 +4,18 @@ import numpy as np
 
 l1 = 0.2
 l2 = 0.15
-def
+def ve_canh_tay(t1_do,t2_do):
+	t1=math.radians(t1_do)
+	t2 = math.radians(t2_do)
+	xk = l1*math.cos(t1)
+	yk = l1*math.sin(t1)
+	xe = xk +l2*math.cos(t2+t1)
+	ye = yk +l2*math.sin(t2+t1)
+	plt.plot([0,xk,xe],[0,yk,ye],"-o",color="gray",alpha = 0.5)
+
+
+
+
 def ik(x,y):
         r2 = x**2 + y**2
         c2 = (r2-l1**2-l2**2)/(2*l1*l2)
@@ -43,6 +54,11 @@ for i in range(len(x)):
 		t1a,t1b,t2a,t2b = kq
 		goc1.append(math.degrees(t1a))
 		goc2.append(math.degrees(t2a))
+
+for i in  range(0,len(goc1),5):
+	ve_canh_tay(goc1[i],goc2[i])
+
+
 print("so goc: ",len(goc1))
 print("5 goc theta1 dau: ", goc1[:5])
 print("5 goc theta2 dau: ",goc2[:5])
